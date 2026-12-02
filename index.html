@@ -1,0 +1,1717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Labour Sequence Quiz — Kahoot Multiplayer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap">
+<style>
+:root{
+  --bg:#f2f5f9; --panel:#ffffff; --fg:#1e293b; --muted:#64748b; --line:#e2e8f0;
+  --purple:#46178f; --purple-dark:#321066; --purple-soft:#ede9fe;
+  --red:#e21b3c; --red-dark:#b8142f;
+  --blue:#1368ce; --blue-dark:#0e50a1;
+  --yellow:#d89e00; --yellow-dark:#b08000;
+  --green:#26890c; --green-dark:#1d6b09;
+  --ok:#16a34a; --bad:#dc2626;
+  --gold:#f59e0b; --silver:#94a3b8; --bronze:#d97706;
+  --font-body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121826; --panel:#1e293b; --fg:#f1f5f9; --muted:#94a3b8; --line:#334155;
+  --purple:#6d28d9; --purple-dark:#4c1d95; --purple-soft:#2e1065;
+}}
+*{box-sizing:border-box}
+body{
+  margin:0; padding:0;
+  background:var(--bg); color:var(--fg);
+  font-family:var(--font-body); font-size:16px; line-height:1.45;
+  min-height:100dvh; display:flex; flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+button,input,select{font:inherit; color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f59e0b; outline-offset:2px}
+
+/* Header */
+header{
+  background:var(--purple); color:#fff;
+  padding:12px 20px; display:flex; flex-wrap:wrap;
+  align-items:center; justify-content:space-between; gap:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+.brand{display:flex; align-items:center; gap:10px; font-weight:900; font-size:1.25rem; letter-spacing:-0.02em}
+.brand span.badge-k{background:#fff; color:var(--purple); padding:2px 8px; border-radius:6px; font-size:0.85rem; text-transform:uppercase}
+.controls{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.user-chip{
+  background:rgba(255,255,255,0.22); padding:5px 12px; border-radius:999px;
+  font-size:0.84rem; font-weight:800; display:flex; align-items:center; gap:6px;
+}
+.hdr-btn{
+  background:rgba(255,255,255,0.16); border:0; color:#fff;
+  padding:6px 12px; border-radius:999px; font-size:0.84rem; font-weight:800;
+  display:flex; align-items:center; gap:6px; transition:0.15s;
+}
+.hdr-btn:hover{background:rgba(255,255,255,0.28)}
+
+/* Main Container */
+main{max-width:860px; width:100%; margin:0 auto; padding:20px 16px 40px; flex:1; display:flex; flex-direction:column}
+
+/* Login Card */
+.login-card{
+  max-width:460px; width:100%; margin:18px auto;
+  background:var(--panel); border:2px solid var(--line); border-radius:20px;
+  padding:26px 22px; text-align:center; box-shadow:0 10px 28px rgba(0,0,0,0.08);
+}
+.login-logo{font-size:2.8rem; margin-bottom:6px}
+.login-card h1{font-size:1.55rem; font-weight:900; margin:0 0 6px}
+.login-card p{color:var(--muted); font-size:0.92rem; margin:0 0 18px}
+.form-group{text-align:left; margin-bottom:14px}
+.form-group label{display:block; font-size:0.82rem; font-weight:800; color:var(--muted); margin-bottom:4px; text-transform:uppercase}
+.form-group input{
+  width:100%; padding:11px 14px; border:2px solid var(--line); border-radius:12px;
+  background:var(--bg); font-weight:700; font-size:1rem;
+}
+.form-group input:focus{border-color:var(--purple); background:var(--panel)}
+.avatar-picker{display:flex; justify-content:center; gap:8px; margin:12px 0 16px; flex-wrap:wrap}
+.av-btn{
+  width:42px; height:42px; border-radius:12px; border:2px solid var(--line);
+  background:var(--bg); font-size:1.35rem; display:flex; align-items:center; justify-content:center;
+}
+.av-btn[aria-pressed="true"]{border-color:var(--purple); background:var(--purple-soft); transform:scale(1.08)}
+
+/* QR & Device Compatibility Box */
+.qr-share-box{
+  margin-top:18px; padding-top:16px; border-top:1.5px dashed var(--line);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+}
+.qr-title{font-size:0.84rem; font-weight:900; text-transform:uppercase; color:var(--purple); letter-spacing:0.03em}
+.qr-frame{
+  background:#ffffff; padding:10px; border-radius:14px; border:2px solid var(--line);
+  display:inline-flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 12px rgba(0,0,0,0.06);
+}
+.qr-frame img, .qr-frame canvas{display:block; width:156px; height:156px}
+.qr-note{font-size:0.8rem; color:var(--muted); line-height:1.4; max-width:360px}
+.qr-warn{
+  background:#fef3c7; color:#92400e; border:1.5px solid #f59e0b;
+  border-radius:10px; padding:8px 10px; font-size:0.78rem; font-weight:700; text-align:left;
+}
+.copy-link-btn{
+  background:var(--bg); border:1.5px solid var(--line); border-radius:999px;
+  padding:6px 14px; font-size:0.82rem; font-weight:800; color:var(--purple);
+}
+.copy-link-btn:hover{border-color:var(--purple); background:var(--purple-soft)}
+
+/* Waiting Room Screen */
+.waiting-card{
+  max-width:660px; width:100%; margin:16px auto;
+  background:var(--panel); border:2px solid var(--line); border-radius:22px;
+  padding:24px 20px; box-shadow:0 10px 28px rgba(0,0,0,0.08);
+}
+.wait-top{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:16px}
+.wait-badge{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--purple-soft); color:var(--purple);
+  padding:6px 14px; border-radius:999px; font-weight:900; font-size:0.88rem;
+}
+.dot-pulse{
+  width:10px; height:10px; border-radius:50%; background:var(--ok);
+  animation:blink 1.1s infinite alternate;
+}
+@keyframes blink{from{opacity:0.35;transform:scale(0.85)}to{opacity:1;transform:scale(1.15)}}
+.wait-counter{
+  background:var(--bg); border:2px solid var(--line); border-radius:16px;
+  padding:14px 16px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+.wc-num{font-size:1.75rem; font-weight:900; color:var(--purple); line-height:1.1}
+.wc-sub{font-size:0.85rem; color:var(--muted); font-weight:700}
+.wc-status{
+  padding:6px 12px; border-radius:999px; font-size:0.82rem; font-weight:900;
+}
+.wc-status.need{background:#fef3c7; color:#92400e}
+.wc-status.ready{background:#dcfce7; color:#166534}
+
+.wait-grid{
+  display:grid; grid-template-columns:1fr auto; gap:16px; align-items:start;
+}
+@media (max-width:600px){
+  .wait-grid{grid-template-columns:1fr}
+  .wait-qr-side{justify-self:center}
+}
+
+.wait-list{display:flex; flex-direction:column; gap:8px; max-height:310px; overflow-y:auto; padding-right:2px}
+.wait-player-row{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  background:var(--bg); border:1.5px solid var(--line); border-radius:12px;
+  padding:9px 12px; font-weight:800; font-size:0.92rem;
+}
+.wait-player-row.is-me{border-color:var(--purple); background:var(--purple-soft); color:var(--purple)}
+.wp-left{display:flex; align-items:center; gap:9px; min-width:0}
+.wp-av{font-size:1.35rem; flex-shrink:0}
+.wp-info{min-width:0}
+.wp-name{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.wp-mail{font-size:0.76rem; font-weight:600; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.wp-tag{font-size:0.75rem; font-weight:900; padding:3px 9px; border-radius:999px; background:#dcfce7; color:#166534; flex-shrink:0}
+.wp-tag.host{background:#fef3c7; color:#92400e}
+
+.wait-actions{
+  margin-top:18px; display:flex; flex-direction:column; gap:10px;
+}
+.btn-big{
+  background:var(--purple); color:#fff; border:0; border-radius:12px;
+  padding:14px 28px; font-size:1.05rem; font-weight:900;
+  box-shadow:0 5px 0 var(--purple-dark); transition:transform 0.1s, opacity 0.2s;
+}
+.btn-big:active:not(:disabled){transform:translateY(3px); box-shadow:0 2px 0 var(--purple-dark)}
+.btn-big:disabled{opacity:0.45; cursor:not-allowed; box-shadow:none}
+.wait-sub-actions{display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between}
+.btn-secondary{
+  background:var(--bg); border:1.5px solid var(--line); border-radius:10px;
+  padding:9px 14px; font-size:0.85rem; font-weight:800; color:var(--fg);
+}
+.btn-secondary:hover{border-color:var(--purple); color:var(--purple)}
+
+/* Lobby / Topic Selection & Host Controls */
+.lobby-head{text-align:center; margin-bottom:16px}
+.lobby-head h1{font-size:1.7rem; font-weight:900; margin:0 0 4px}
+.lobby-head p{color:var(--muted); margin:0; font-size:0.95rem}
+
+.host-deck-box{
+  background:var(--panel); border:2px solid var(--purple); border-radius:16px;
+  padding:14px 16px; margin-bottom:14px;
+  display:flex; flex-direction:column; gap:10px;
+}
+.host-deck-head{
+  display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+}
+.host-pill{
+  background:#fef3c7; color:#92400e; border:1.5px solid #f59e0b;
+  border-radius:999px; padding:3px 11px; font-size:0.78rem; font-weight:900;
+}
+.deck-selector-row{
+  display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+}
+.deck-select{
+  flex:1; min-width:220px; padding:10px 12px; border-radius:12px;
+  border:2px solid var(--line); background:var(--bg); font-weight:800; font-size:0.95rem;
+}
+.deck-select:focus{border-color:var(--purple); background:var(--panel)}
+
+.lobby-bar{
+  display:flex; justify-content:center; align-items:center; gap:10px;
+  margin-top:14px; flex-wrap:wrap;
+}
+.timer-select{
+  display:inline-flex; align-items:center; gap:4px;
+  background:var(--panel); border:2px solid var(--line); padding:4px 10px; border-radius:999px;
+}
+.timer-select span{font-size:0.84rem; font-weight:800; color:var(--muted); margin-right:2px}
+.t-opt{border:0; background:transparent; border-radius:999px; padding:4px 10px; font-size:0.84rem; font-weight:800}
+.t-opt[aria-pressed="true"]{background:var(--purple); color:#fff}
+
+.btn-demo{
+  background:#fef3c7; color:#92400e; border:2px solid #f59e0b;
+  border-radius:999px; padding:6px 15px; font-size:0.86rem; font-weight:900;
+  display:inline-flex; align-items:center; gap:6px; transition:0.15s;
+}
+.btn-demo:hover{background:#fde68a; transform:translateY(-1px)}
+
+/* Lobby Players Roster (Unlimited) */
+.roster-box{
+  background:var(--panel); border:2px solid var(--line); border-radius:16px;
+  padding:14px 16px; margin:14px 0;
+}
+.roster-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+.roster-title{font-size:0.88rem; font-weight:900; text-transform:uppercase; color:var(--purple); display:flex; align-items:center; gap:6px}
+.roster-grid{display:flex; flex-wrap:wrap; gap:8px; max-height:170px; overflow-y:auto}
+.player-tag{
+  background:var(--bg); border:1.5px solid var(--line); border-radius:999px;
+  padding:5px 12px; font-size:0.85rem; font-weight:800; display:inline-flex; align-items:center; gap:6px;
+}
+.player-tag.is-me{border-color:var(--purple); background:var(--purple-soft); color:var(--purple)}
+.player-tag small{font-weight:600; color:var(--muted); font-size:0.76rem}
+.add-bot-btn{
+  border:1.5px dashed var(--purple); background:transparent; color:var(--purple);
+  border-radius:999px; padding:5px 12px; font-size:0.82rem; font-weight:800;
+}
+
+.topic-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:10px}
+.topic-card{
+  background:var(--panel); border:2px solid var(--line); border-radius:16px;
+  padding:16px; text-align:left; display:flex; flex-direction:column; justify-content:space-between; gap:10px;
+  box-shadow:0 4px 0 var(--line); transition:transform 0.12s, border-color 0.12s;
+}
+.topic-card:hover{transform:translateY(-2px); border-color:var(--purple)}
+.topic-card:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+.topic-num{font-size:0.76rem; font-weight:900; text-transform:uppercase; color:var(--purple); background:var(--purple-soft); padding:2px 9px; border-radius:999px; align-self:flex-start}
+.topic-title{font-size:1.1rem; font-weight:800; margin:4px 0 0}
+.topic-meta{display:flex; justify-content:space-between; align-items:center; font-size:0.84rem; color:var(--muted); border-top:1px solid var(--line); padding-top:8px}
+.best-score{font-weight:800; color:var(--ok)}
+
+.play-all-wrap{margin-top:20px; text-align:center}
+
+
+/* Demo Process Walkthrough Card */
+.demo-guide-card{
+  max-width:740px; width:100%; margin:12px auto;
+  background:var(--panel); border:2px solid var(--purple); border-radius:22px;
+  padding:24px 20px; box-shadow:0 10px 28px rgba(0,0,0,0.08);
+}
+.dg-head{text-align:center; margin-bottom:18px}
+.dg-badge{
+  display:inline-flex; align-items:center; gap:6px;
+  background:#fef3c7; color:#92400e; border:1.5px solid #f59e0b;
+  padding:5px 14px; border-radius:999px; font-weight:900; font-size:0.84rem;
+}
+.dg-head h2{font-size:1.5rem; font-weight:900; margin:10px 0 4px}
+.dg-head p{color:var(--muted); font-size:0.92rem; margin:0}
+
+.dg-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:18px}
+@media (max-width:650px){.dg-grid{grid-template-columns:1fr}}
+
+.dg-proc-box{
+  background:var(--bg); border:1.5px solid var(--line); border-radius:16px;
+  padding:14px 15px; display:flex; flex-direction:column; gap:10px;
+}
+.dg-proc-title{
+  font-weight:900; font-size:1rem; color:var(--purple);
+  display:flex; align-items:center; gap:8px; padding-bottom:8px; border-bottom:1px solid var(--line);
+}
+.dg-step{
+  display:flex; align-items:flex-start; gap:10px;
+  background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  padding:9px 11px;
+}
+.dg-step-num{
+  width:26px; height:26px; border-radius:50%; background:var(--purple); color:#fff;
+  font-size:0.82rem; font-weight:900; display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; margin-top:1px;
+}
+.dg-step-body strong{display:block; font-size:0.9rem; font-weight:800; color:var(--fg)}
+.dg-step-body span{display:block; font-size:0.8rem; color:var(--muted); margin-top:2px; line-height:1.35}
+.dg-actions{display:flex; gap:10px; justify-content:space-between; align-items:center; flex-wrap:wrap}
+
+/* Demo Banner */
+.demo-banner{
+  background:#fef3c7; color:#92400e; border:2px solid #f59e0b;
+  border-radius:12px; padding:10px 14px; margin-bottom:12px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  font-size:0.88rem; font-weight:700;
+}
+.demo-banner button{
+  background:#92400e; color:#fff; border:0; border-radius:8px;
+  padding:5px 12px; font-size:0.8rem; font-weight:800; flex-shrink:0;
+}
+
+/* Live Multiplayer Progress Strip during Play */
+.live-strip{
+  background:var(--panel); border:2px solid var(--line); border-radius:14px;
+  padding:10px 14px; margin-bottom:12px;
+}
+.live-strip-head{display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; font-weight:900; text-transform:uppercase; color:var(--muted); margin-bottom:8px}
+.live-players{display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:8px; max-height:150px; overflow-y:auto}
+.lp-card{
+  background:var(--bg); border:1.5px solid var(--line); border-radius:10px;
+  padding:6px 9px; display:flex; flex-direction:column; gap:4px; transition:0.2s;
+}
+.lp-card.is-me{border-color:var(--purple); background:var(--purple-soft)}
+.lp-card.answered{border-color:var(--ok)}
+.lp-top{display:flex; align-items:center; justify-content:space-between; gap:4px; font-size:0.82rem; font-weight:800}
+.lp-name{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lp-pts{font-size:0.8rem; font-weight:900; color:var(--purple)}
+.lp-bar{height:5px; background:var(--line); border-radius:999px; overflow:hidden}
+.lp-bar-fill{height:100%; background:var(--purple); transition:width 0.3s ease}
+
+/* HUD Bar in Game */
+.hud{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:var(--panel); padding:8px 16px; border-radius:14px;
+  border:2px solid var(--line); margin-bottom:12px;
+}
+.hud-item{display:flex; flex-direction:column; align-items:center}
+.hud-lbl{font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--muted)}
+.hud-val{font-size:1.1rem; font-weight:900}
+.streak-badge{background:#fef3c7; color:#b45309; padding:2px 10px; border-radius:999px; font-size:0.84rem; font-weight:900}
+
+/* Countdown Timer Ring & Bar */
+.timer-wrap{display:flex; align-items:center; gap:12px; margin-bottom:12px}
+.timer-circle{
+  width:46px; height:46px; border-radius:50%; background:var(--purple); color:#fff;
+  font-size:1.2rem; font-weight:900; display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; box-shadow:0 3px 8px rgba(70,23,143,0.3); transition:background 0.2s, transform 0.2s;
+}
+.timer-circle.urgent{background:var(--red); animation:pulse 0.6s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.1)}}
+.timer-bar-bg{flex:1; height:11px; background:var(--line); border-radius:999px; overflow:hidden}
+.timer-bar-fill{height:100%; width:100%; background:var(--purple); border-radius:999px; transition:width 0.1s linear, background 0.2s}
+.timer-bar-fill.urgent{background:var(--red)}
+
+/* Question Prompt Box */
+.q-box{
+  background:var(--panel); border:2px solid var(--line); border-radius:16px;
+  padding:14px 18px; text-align:center; margin-bottom:14px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.04);
+}
+.q-tag{font-size:0.76rem; font-weight:800; color:var(--purple); text-transform:uppercase; letter-spacing:0.04em}
+.q-title{font-size:1.16rem; font-weight:900; margin:4px 0 8px}
+.q-context{
+  padding:9px 14px; background:var(--bg); border-radius:10px;
+  font-size:0.98rem; font-weight:800; border-left:4px solid var(--purple); text-align:left;
+}
+.q-context small{display:block; font-size:0.82rem; font-weight:600; color:var(--muted); margin-top:2px}
+
+/* 3D Flip Cards Grid */
+.cards-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media (max-width:600px){.cards-grid{grid-template-columns:1fr}}
+
+.flip-card{
+  background:transparent; perspective:1000px; min-height:92px; cursor:pointer;
+  border:0; padding:0; text-align:left; width:100%;
+}
+.flip-card:disabled{cursor:default}
+.flip-inner{
+  position:relative; width:100%; height:100%; min-height:92px;
+  transition:transform 0.55s cubic-bezier(0.34,1.56,0.64,1);
+  transform-style:preserve-3d;
+}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+
+.flip-front, .flip-back{
+  position:absolute; inset:0; width:100%; height:100%;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  border-radius:14px; padding:12px 15px;
+  display:flex; align-items:center; gap:12px;
+  color:#fff;
+}
+
+.c-0 .flip-front{background:var(--red); box-shadow:0 5px 0 var(--red-dark)}
+.c-1 .flip-front{background:var(--blue); box-shadow:0 5px 0 var(--blue-dark)}
+.c-2 .flip-front{background:var(--yellow); box-shadow:0 5px 0 var(--yellow-dark)}
+.c-3 .flip-front{background:var(--green); box-shadow:0 5px 0 var(--green-dark)}
+
+.flip-card:not(:disabled):hover .flip-front{filter:brightness(1.06); transform:translateY(-2px)}
+.flip-card:not(:disabled):active .flip-front{transform:translateY(3px)}
+
+.shape-icon{
+  width:36px; height:36px; border-radius:10px; background:rgba(0,0,0,0.2);
+  display:flex; align-items:center; justify-content:center; font-size:1.25rem; flex-shrink:0;
+}
+.card-text{flex:1; line-height:1.3}
+.card-text strong{display:block; font-weight:900; font-size:1rem}
+.card-text span{display:block; font-weight:600; font-size:0.83rem; opacity:0.92; margin-top:2px}
+
+.flip-back{
+  transform:rotateY(180deg);
+  flex-direction:column; justify-content:center; align-items:flex-start; gap:4px;
+  border:3px solid rgba(255,255,255,0.4);
+}
+.flip-back.is-correct{background:var(--ok); box-shadow:0 5px 0 #15803d}
+.flip-back.is-wrong{background:var(--bad); box-shadow:0 5px 0 #991b1b}
+.flip-back.is-neutral{background:#475569; box-shadow:0 5px 0 #334155}
+.back-status{font-size:0.92rem; font-weight:900; display:flex; align-items:center; gap:6px}
+.back-detail{font-size:0.82rem; opacity:0.96; line-height:1.3}
+
+/* Feedback Drawer & Mini Leaderboard after each Flashcard */
+.feedback-panel{
+  margin-top:16px; background:var(--panel); border:2px solid var(--line);
+  border-radius:16px; padding:16px 18px; animation:slideUp 0.25s ease-out;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fb-header{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px}
+.fb-badge{font-size:1.1rem; font-weight:900}
+.fb-badge.ok{color:var(--ok)}
+.fb-badge.bad{color:var(--bad)}
+.fb-pts{background:var(--purple-soft); color:var(--purple); font-weight:900; padding:4px 12px; border-radius:999px; font-size:0.9rem}
+.why-box{font-size:0.9rem; color:var(--fg); background:var(--bg); padding:10px 12px; border-radius:10px; margin-bottom:12px}
+
+.round-standings{
+  background:var(--bg); border-radius:12px; padding:10px 12px; margin-bottom:14px; max-height:210px; overflow-y:auto;
+}
+.round-standings h4{margin:0 0 8px; font-size:0.8rem; text-transform:uppercase; color:var(--muted); letter-spacing:0.04em}
+.rs-row{
+  display:flex; align-items:center; justify-content:space-between; padding:5px 8px;
+  border-radius:8px; font-size:0.88rem; font-weight:800;
+}
+.rs-row.is-me{background:var(--purple-soft); color:var(--purple)}
+.rs-delta{font-size:0.78rem; color:var(--ok); margin-left:6px}
+
+.fb-actions{display:flex; justify-content:space-between; align-items:center; gap:10px}
+.btn-quit{background:transparent; border:1px solid var(--line); padding:10px 16px; border-radius:10px; font-weight:700; color:var(--muted)}
+.btn-next{
+  background:var(--purple); color:#fff; border:0; padding:12px 26px; border-radius:10px;
+  font-weight:900; font-size:1rem; box-shadow:0 4px 0 var(--purple-dark); margin-left:auto;
+}
+
+/* Final Podium & Top 3 Winners Celebration */
+.podium-wrap{
+  background:var(--panel); border:2px solid var(--line); border-radius:22px;
+  padding:26px 20px; text-align:center; box-shadow:0 8px 28px rgba(0,0,0,0.08);
+}
+.podium-title{font-size:1.65rem; font-weight:900; margin:0 0 4px}
+.podium-sub{color:var(--muted); font-size:0.94rem; margin:0 0 22px}
+
+.stage{
+  display:flex; align-items:flex-end; justify-content:center; gap:12px;
+  margin:10px auto 24px; max-width:540px; padding-top:16px;
+}
+.podium-col{flex:1; display:flex; flex-direction:column; align-items:center}
+.p-avatar{font-size:2.3rem; margin-bottom:4px; animation:bounce 1.2s infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.p-name{font-weight:900; font-size:0.95rem; max-width:130px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.p-mail{font-size:0.74rem; color:var(--muted); max-width:130px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:6px}
+.p-block{
+  width:100%; border-radius:14px 14px 0 0; color:#fff; font-weight:900;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px 6px;
+}
+.rank-1 .p-block{height:138px; background:linear-gradient(180deg,#f59e0b,#d97706); box-shadow:0 6px 18px rgba(245,158,11,0.35)}
+.rank-2 .p-block{height:106px; background:linear-gradient(180deg,#94a3b8,#64748b)}
+.rank-3 .p-block{height:84px; background:linear-gradient(180deg,#d97706,#92400e)}
+.p-medal{font-size:1.5rem}
+.p-pts{font-size:0.95rem; margin-top:2px}
+.p-acc{font-size:0.74rem; opacity:0.9; font-weight:700}
+
+.full-board{
+  text-align:left; background:var(--bg); border-radius:14px; padding:12px 14px; margin-bottom:20px; max-height:260px; overflow-y:auto;
+}
+.full-board h3{margin:0 0 8px; font-size:0.88rem; text-transform:uppercase; color:var(--muted)}
+.fb-row{
+  display:flex; align-items:center; justify-content:space-between; padding:7px 10px;
+  border-radius:8px; font-size:0.9rem; font-weight:800;
+}
+.fb-row.is-me{background:var(--purple-soft); color:var(--purple)}
+
+.review-list{text-align:left; margin-top:20px; border-top:1px solid var(--line); padding-top:16px}
+.review-list h3{font-size:1rem; margin:0 0 10px}
+.rev-item{padding:10px 12px; border-radius:10px; background:var(--bg); margin-bottom:8px; font-size:0.88rem; border-left:4px solid var(--ok)}
+.rev-item.wrong{border-left-color:var(--bad)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="badge-k">Quiz!</span>
+    <span>Labour Sequence</span>
+  </div>
+  <div class="controls" id="hdr-controls"></div>
+</header>
+
+<main id="app"></main>
+
+<script>
+(function(){
+var HOST_EMAIL="nganntt.ivf@gmail.com";
+
+var LEVELS=[
+ {id:"course",
+  t:"Course of labour",
+  cards:[
+   {title:"Onset of labour",cue:"Oestrogen ↑, oxytocin receptors, cervical softening",full:"Onset: oestrogen rises, uterine muscle gains oxytocin receptors and gap junctions, prostaglandins soften the cervix"},
+   {title:"Latent phase",cue:"Cervix effaces, slow dilatation (< 5 cm)",full:"Latent phase: cervix softens and effaces, dilatation is slow and may take many hours"},
+   {title:"Active phase",cue:"From 5 cm (WHO 2018), regular contractions",full:"Active phase: from 5 cm (WHO 2018), regular contractions, faster dilatation"},
+   {title:"Transition",cue:"8 cm to full dilatation, restless, urges pain relief",full:"Transition: about 8 cm to full, restless, “it will never end”, asks for pain relief"},
+   {title:"Passive second stage",cue:"Full dilatation, head descends, no urge yet",full:"Latent (passive) second stage: full dilatation, head descends and rotates, no strong urge yet"},
+   {title:"Active second stage",cue:"Ferguson reflex, strong spontaneous urge to push",full:"Active second stage: Ferguson reflex, urge to push, woman pushes spontaneously"},
+   {title:"Birth of the baby",cue:"Head crowns, shoulders and body born",full:"Birth of the baby: head crowns, then shoulders and body are born"},
+   {title:"Third stage",cue:"Placenta and membranes delivered",full:"Third stage: placenta and membranes are born"}
+  ],
+  why:[
+   "Hormonal change and cervical softening come first, so contractions can then open the cervix.",
+   "Latent phase can be long (Simkin: up to 20–24 h in nullipara). Active phase starts at 5 cm per WHO 2018.",
+   "WHO 2018 Rec 33: birth is usually within 3 h in first labours and 2 h in later ones, with passive descent preceding active pushing."
+  ]},
+ {id:"cardinal",
+  t:"Cardinal movements",
+  cards:[
+   {title:"Descent",cue:"Fetal head moves down into pelvic cavity",full:"Descent"},
+   {title:"Flexion",cue:"Diameter narrows from ~10 cm to ~9.5 cm",full:"Flexion: suboccipitofrontal about 10 cm becomes suboccipitobregmatic about 9.5 cm"},
+   {title:"Internal rotation of head",cue:"Occiput turns 1/8 circle forward to symphysis",full:"Internal rotation of the head: occiput turns 1/8 of a circle forward"},
+   {title:"Crowning",cue:"Head no longer recedes between contractions",full:"Crowning: head no longer recedes between contractions"},
+   {title:"Extension",cue:"Head pivots under pubic arch; face & chin born",full:"Extension: head pivots under the pubic arch, face and chin are born"},
+   {title:"Restitution",cue:"Occiput turns 1/8 circle back, untwisting neck",full:"Restitution: occiput turns 1/8 of a circle back, untwisting the neck"},
+   {title:"Shoulder internal / head external rotation",cue:"Shoulders rotate into AP diameter",full:"Internal rotation of shoulders and external rotation of the head"},
+   {title:"Lateral flexion",cue:"Anterior & posterior shoulders born, then body",full:"Lateral flexion: one shoulder is born, then the body follows"}
+  ],
+  why:[
+   "Three principles: baby descends, part meeting pelvic floor rotates forward under symphysis, emerging part pivots on pubic bone.",
+   "Pelvic floor resistance drives internal rotation; widest diameter is transverse at brim and anteroposterior at outlet."
+  ]},
+ {id:"ia",
+  t:"Intermittent auscultation",
+  cards:[
+   {title:"Leopold’s manoeuvres",cue:"Palpate abdomen to locate fetal back",full:"Use Leopold’s manoeuvres to find the fetal back"},
+   {title:"Palpate contraction",cue:"Feel uterine contraction start and end",full:"Palpate the contraction"},
+   {title:"Take maternal pulse",cue:"Differentiate maternal rate from fetal heart",full:"Take the maternal pulse"},
+   {title:"Place Pinard or Doppler",cue:"Position at point of maximum intensity",full:"Place the Pinard or Doppler at the point of maximum intensity"},
+   {title:"Count for 60 seconds",cue:"Listen immediately after contraction for baseline",full:"Count for a full 60 seconds after a contraction to get the baseline"},
+   {title:"Record findings",cue:"Document rate, accelerations, or decelerations",full:"Record the rate and any accelerations or decelerations"}
+  ],
+  why:[
+   "Taking the mother’s pulse lets you tell it apart from the fetal heart (Doppler can pick up maternal pulse).",
+   "Normal baseline is 110–160 bpm with no audible decelerations, counted for a full 60 s after a contraction."
+  ]},
+ {id:"progress",
+  t:"Assessing progress",
+  cards:[
+   {title:"Observe & ask",cue:"Watch maternal behaviour and ask how she feels",full:"Observe her behaviour and ask how she feels"},
+   {title:"Check external signs",cue:"Look for purple line & Rhombus of Michaelis",full:"Look for the purple line and the Rhombus of Michaelis"},
+   {title:"Abdominal palpation",cue:"Palpate fetal descent and contractions",full:"Palpate the abdomen and the contractions"},
+   {title:"Decide on VE necessity",cue:"Ensure vaginal exam has a clear clinical reason",full:"Decide whether a vaginal examination has a clear reason"},
+   {title:"Prepare the woman",cue:"Explain, get consent, empty bladder, protect privacy",full:"Explain, obtain consent, empty the bladder, protect privacy"},
+   {title:"Perform & record VE",cue:"Carry out vaginal exam and document findings",full:"Do the vaginal examination and record the findings"}
+  ],
+  why:[
+   "Simkin: assess from outside to inside — observation and questions first, then external palpation, then VE only when clinically justified."
+  ]},
+ {id:"birth",
+  t:"Birth and after",
+  cards:[
+   {title:"Support slow crowning",cue:"Do not hurry; light hand support on head",full:"Do not hurry; give light hand support to avoid very rapid crowning"},
+   {title:"Guide breathing",cue:"Ask her to breathe or sigh to minimise pushing",full:"Ask her to breathe or sigh at crowning to minimise pushing"},
+   {title:"Check for nuchal cord",cue:"Loosen cord over head if present",full:"Check for a nuchal cord and loosen it over the head if present"},
+   {title:"Await restitution",cue:"Wait for head to untwist & rotate externally",full:"Wait for restitution and external rotation"},
+   {title:"Deliver shoulders",cue:"Guide one shoulder out at a time",full:"Deliver one shoulder at a time"},
+   {title:"Dry & skin-to-skin",cue:"Record birth time, dry baby, place on chest",full:"Record the time of birth, dry the baby, skin-to-skin if the mother agrees"},
+   {title:"Delayed cord clamping",cue:"Clamp cord at least 1 minute after birth (WHO)",full:"Clamp the cord at least 1 minute after birth (WHO Rec 44)"}
+  ],
+  why:[
+   "Controlled crowning protects the perineum; wait for restitution before delivering shoulders one at a time.",
+   "WHO 2018 Rec 44 & 48: dry baby, initiate immediate skin-to-skin, and delay cord clamping for at least 1 minute."
+  ]},
+ {id:"antenatal",
+  t:"Antenatal care (Trước sinh)",
+  cards:[
+   {title:"First booking & risk screening",cue:"History, EDD calculation, baseline labs & blood pressure",full:"Antenatal booking: obstetric/medical history, EDD, baseline screening, BP & urinalysis"},
+   {title:"Folic acid & micronutrient plan",cue:"Neural tube defect prevention & iron/calcium check",full:"Folic acid supplementation and nutritional/anaemia screening"},
+   {title:"Fetal growth & symphysis-fundal height",cue:"Track fundal height, fetal movement & lie",full:"Serial symphysis-fundal height, fetal movements, and presentation checks"},
+   {title:"Birth plan & antenatal education",cue:"Labour signs, pain options, feeding & birth preferences",full:"Antenatal education and collaborative birth plan discussion"},
+   {title:"Third-trimester warning signs",cue:"Pre-eclampsia signs, APH, reduced fetal movement",full:"Recognise antenatal red flags: severe headache/visual changes, bleeding, reduced movements"}
+  ],
+  why:[
+   "Antenatal care builds trust, screens for maternal/fetal risks early, and prepares the family for labour and birth.",
+   "Empowering women to recognise warning signs enables timely clinical review before complications escalate."
+  ]},
+ {id:"postnatal",
+  t:"Postnatal care (Sau sinh)",
+  cards:[
+   {title:"Immediate postpartum monitoring",cue:"Uterine tone, lochia, vital signs & bleeding check",full:"Immediate postnatal check: firm contracted uterus, lochia volume, BP/pulse every 15–30 min initially"},
+   {title:"Early breastfeeding support",cue:"Latch, positioning & responsive feeding cues",full:"Support early effective latch, comfortable positioning, and responsive feeding"},
+   {title:"Perineal & wound care",cue:"Inspect perineum/scar, hygiene & comfort measures",full:"Assess perineal healing/sutures, hygiene advice, and analgesia if needed"},
+   {title:"Maternal mood & rest check",cue:"Emotional wellbeing, sleep support & family bonding",full:"Screen maternal emotional wellbeing/mood changes and encourage rest & support"},
+   {title:"Postnatal danger signs & contraception",cue:"PPH, infection/fever, calf pain & family planning",full:"Educate on postnatal red flags (heavy bleeding, fever, foul lochia) and postpartum contraception"}
+  ],
+  why:[
+   "Close early surveillance of uterine involution and bleeding prevents postpartum haemorrhage (PPH).",
+   "Holistic postnatal care supports physical recovery, infant feeding confidence, and emotional wellbeing."
+  ]}
+];
+
+/* Everyday Common Warm-Up Demo Questions */
+var DEMO_QUESTIONS=[
+  {
+    isDemo:true,
+    topicTitle:"Warm-Up Demo",
+    stepNum:1,
+    totalSteps:2,
+    prompt:"Everyday Sequence: Which step comes FIRST when washing clothes in a washing machine?",
+    contextTitle:"Starting laundry day",
+    contextCue:"Pick the first logical action before the timer runs out!",
+    correctCardIdx:0,
+    options:[2,0,1,3],
+    cards:[
+      {title:"Sort clothes & load drum",cue:"Step 1 — Separate whites/colours and put clothes in",full:"Step 1: Sort clothes by colour/fabric and place them into the washing machine drum."},
+      {title:"Add detergent & softener",cue:"Step 2 — Pour soap into the dispenser drawer",full:"Step 2: Add laundry detergent into the dispenser drawer."},
+      {title:"Select cycle & press Start",cue:"Step 3 — Choose water temperature and start wash",full:"Step 3: Choose the wash program and press Start."},
+      {title:"Hang clothes out to dry",cue:"Step 4 — Final step after the wash finishes",full:"Step 4: Take clean clothes out and hang them up to dry."}
+    ],
+    why:"Nice! Just like everyday routines, clinical procedures follow a clear step-by-step order. Let's try one more warm-up card!"
+  },
+  {
+    isDemo:true,
+    topicTitle:"Warm-Up Demo",
+    stepNum:2,
+    totalSteps:2,
+    prompt:"What comes IMMEDIATELY AFTER the step shown below?",
+    contextTitle:"Step 1: Unlock your smartphone & open the camera app",
+    contextCue:"Choose the very next step when taking a group photo",
+    correctCardIdx:1,
+    options:[3,1,0,2],
+    cards:[
+      {title:"Pick up the phone",cue:"Happens before unlocking the screen",full:"Step 0: Pick up your phone and wake the screen."},
+      {title:"Frame the shot & tap Focus",cue:"Step 2 — Line everyone up before pressing shutter",full:"Step 2: Frame everyone in the viewfinder and tap to focus."},
+      {title:"Press the shutter button",cue:"Step 3 — Capture the photo once framed",full:"Step 3: Press the shutter button to take the picture."},
+      {title:"Share photo in group chat",cue:"Step 4 — Final step after taking the photo",full:"Step 4: Review the photo and send it to your friends."}
+    ],
+    why:"Awesome! You've mastered the controls. Now compete against your classmates on the leaderboard!"
+  }
+];
+
+
+var DEMO_PROCESSES=[
+  {
+    icon:"🧺",
+    title:"Process 1: Washing Clothes (Giặt đồ bằng máy)",
+    subtitle:"4-step everyday sequence before Question 1",
+    steps:[
+      {num:1, title:"Sort clothes & load drum", desc:"Separate whites/colours and place clothes into the washing machine drum first."},
+      {num:2, title:"Add detergent & softener", desc:"Pour laundry detergent into the dispenser drawer once clothes are loaded."},
+      {num:3, title:"Select cycle & press Start", desc:"Choose the wash program/water temperature and start the machine."},
+      {num:4, title:"Hang clothes out to dry", desc:"Final step: remove clean laundry and hang it up to dry after the cycle ends."}
+    ]
+  },
+  {
+    icon:"📸",
+    title:"Process 2: Taking a Group Photo (Chụp hình nhóm)",
+    subtitle:"4-step everyday sequence before Question 2",
+    steps:[
+      {num:1, title:"Unlock phone & open camera app", desc:"Wake your smartphone and launch the camera app first."},
+      {num:2, title:"Frame the shot & tap Focus", desc:"Line everyone up inside the viewfinder and tap the screen to focus clearly."},
+      {num:3, title:"Press the shutter button", desc:"Capture the photo once everyone is framed and in focus."},
+      {num:4, title:"Share photo in group chat", desc:"Final step: review the captured photo and send it to your friends."}
+    ]
+  }
+];
+
+var AVATARS=["👩‍⚕️","🩺","🌸","🦊","🐼","🐨","🦄","🌟"];
+var BOT_NAMES=[
+  {name:"Emily Chen",email:"emily.chen@gmail.com",avatar:"🩺",skill:0.84,speed:0.78},
+  {name:"Sophia Lin",email:"sophia.lin@gmail.com",avatar:"🌸",skill:0.76,speed:0.72},
+  {name:"Chloe Wang",email:"chloe.wang@gmail.com",avatar:"🦊",skill:0.68,speed:0.82},
+  {name:"Hannah Wu",email:"hannah.wu@gmail.com",avatar:"🐼",skill:0.90,speed:0.66},
+  {name:"Grace Liu",email:"grace.liu@gmail.com",avatar:"🐨",skill:0.62,speed:0.74},
+  {name:"Mia Huang",email:"mia.huang@gmail.com",avatar:"🦄",skill:0.79,speed:0.69}
+];
+
+var SHAPES=["▲","◆","●","■"];
+var soundOn=true, timeLimit=20;
+var bestScores={};
+var currentUser=null;
+var ROOM_KEY="k-seq-room-roster-v2";
+
+function isHostUser(u){
+  return !!(u && u.email && u.email.trim().toLowerCase()===HOST_EMAIL.toLowerCase());
+}
+
+/* Anonymous display label in every game (host can still see real/anon tag cleanly) */
+function anonLabel(p, idx){
+  if(p.anonName) return p.anonName;
+  return "Player #" + ((typeof idx==="number" ? idx : 0) + 1);
+}
+
+try{
+  var svB=localStorage.getItem("k-seq-best-mp"); if(svB) bestScores=JSON.parse(svB);
+  var svU=localStorage.getItem("k-seq-user"); if(svU) currentUser=JSON.parse(svU);
+}catch(e){}
+
+function getRoomRoster(){
+  try{
+    var raw=localStorage.getItem(ROOM_KEY);
+    if(raw){
+      var arr=JSON.parse(raw);
+      if(Array.isArray(arr)) return arr;
+    }
+  }catch(e){}
+  return [];
+}
+
+function saveRoomRoster(list){
+  try{
+    localStorage.setItem(ROOM_KEY, JSON.stringify(list));
+  }catch(e){}
+}
+
+function registerPlayerInRoom(userObj){
+  var list=getRoomRoster();
+  var idx=list.findIndex(function(p){return p.email.toLowerCase()===userObj.email.toLowerCase();});
+  var anonCode="Anonymous #" + (idx>=0 ? (idx+1) : (list.length+1));
+  var entry={
+    id: idx>=0 ? list[idx].id : ("u-"+Date.now()+"-"+Math.random().toString(36).slice(2,6)),
+    name: userObj.name,
+    anonName: idx>=0 && list[idx].anonName ? list[idx].anonName : anonCode,
+    email: userObj.email,
+    avatar: userObj.avatar,
+    isHost: isHostUser(userObj),
+    isBot: false,
+    skill: 0.78,
+    speed: 0.74,
+    joinedAt: Date.now()
+  };
+  if(idx>=0) list[idx]=entry;
+  else list.push(entry);
+  saveRoomRoster(list);
+  return entry;
+}
+
+function unregisterPlayerFromRoom(email){
+  if(!email) return;
+  var list=getRoomRoster().filter(function(p){
+    return p.email.toLowerCase()!==email.toLowerCase();
+  });
+  saveRoomRoster(list);
+}
+
+function addUnlimitedClassmate(){
+  var list=getRoomRoster();
+  var num=list.length+1;
+  var template=BOT_NAMES[(num-1)%BOT_NAMES.length];
+  var suffix=num>BOT_NAMES.length ? (" #"+num) : "";
+  var emailPrefix=template.email.split("@")[0]+(num>BOT_NAMES.length ? num : "");
+  list.push({
+    id: "bot-"+Date.now()+"-"+Math.random().toString(36).slice(2,6),
+    name: template.name+suffix,
+    anonName: "Anonymous #"+num,
+    email: emailPrefix+"@gmail.com",
+    avatar: AVATARS[num%AVATARS.length],
+    isHost: false,
+    isBot: true,
+    skill: template.skill,
+    speed: template.speed,
+    joinedAt: Date.now()
+  });
+  saveRoomRoster(list);
+  render();
+}
+
+window.addEventListener("storage", function(ev){
+  if(ev.key===ROOM_KEY && (state.screen==="waiting" || state.screen==="lobby")){
+    render();
+  }
+});
+
+function getShareInfo(){
+  var href=window.location.href.split("#")[0];
+  var isWeb=/^https?:\/\//i.test(href);
+  var qrApiUrl=isWeb
+    ? ("https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data="+encodeURIComponent(href))
+    : "";
+  return {href:href, isWeb:isWeb, qrApiUrl:qrApiUrl};
+}
+
+function renderQRBlockHTML(){
+  var info=getShareInfo();
+  if(info.isWeb){
+    return '<div class="qr-share-box">'
+      +'<div class="qr-title">📱 Scan QR to Join on Phone</div>'
+      +'<div class="qr-frame"><img src="'+info.qrApiUrl+'" alt="QR Code to join game"></div>'
+      +'<div class="qr-note">Point your phone camera at this QR code to open the quiz in Safari / Chrome and join the room (display names are anonymous in game).</div>'
+      +'<button type="button" class="copy-link-btn" id="btn-copy-url">🔗 Copy Game Link</button>'
+      +'</div>';
+  }
+  return '<div class="qr-share-box">'
+    +'<div class="qr-title">📱 Mobile & QR Code Status</div>'
+    +'<div class="qr-warn">⚠️ This file is currently opened locally (<code>file://</code>). Upload it to a web host (GitHub Pages, Netlify, Vercel) so phones can scan the QR link directly.</div>'
+    +'</div>';
+}
+
+/* Web Audio Sound Synthesizer */
+var audioCtx=null;
+function beep(freq,dur,type,delay){
+  if(!soundOn) return;
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    var osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+    osc.type=type||"sine";
+    osc.frequency.setValueAtTime(freq,audioCtx.currentTime+(delay||0));
+    gain.gain.setValueAtTime(0.11,audioCtx.currentTime+(delay||0));
+    gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+(delay||0)+dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime+(delay||0));
+    osc.stop(audioCtx.currentTime+(delay||0)+dur);
+  }catch(e){}
+}
+function playFlip(){beep(520,0.08,"triangle",0)}
+function playCorrect(){beep(523.25,0.12,"sine",0); beep(659.25,0.12,"sine",0.1); beep(783.99,0.22,"sine",0.2)}
+function playWrong(){beep(220,0.18,"sawtooth",0); beep(180,0.25,"sawtooth",0.15)}
+function playTick(){beep(880,0.04,"sine",0)}
+function playFanfare(){
+  beep(523.25,0.12,"triangle",0);
+  beep(659.25,0.12,"triangle",0.12);
+  beep(783.99,0.12,"triangle",0.24);
+  beep(1046.5,0.35,"triangle",0.36);
+}
+
+/* Helpers */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* Build Questions */
+function buildQuestions(topicIndices){
+  var qs=[];
+  topicIndices.forEach(function(tIdx){
+    var L=LEVELS[tIdx], n=L.cards.length;
+    for(var i=0;i<n;i++){
+      var isFirst=(i===0);
+      var promptText, ctxTitle, ctxCue;
+      if(isFirst){
+        promptText="Which step comes FIRST in this sequence?";
+        ctxTitle="Start of: "+L.t;
+        ctxCue="Identify the initial event or action";
+      }else{
+        promptText="What comes IMMEDIATELY AFTER this step?";
+        ctxTitle=L.cards[i-1].title;
+        ctxCue=L.cards[i-1].cue;
+      }
+      var pool=[];
+      for(var k=0;k<n;k++){ if(k!==i) pool.push(k); }
+      pool=shuffle(pool).slice(0,3);
+      var opts=shuffle([i].concat(pool));
+      qs.push({
+        isDemo:false,
+        topicIdx:tIdx,
+        topicTitle:L.t,
+        stepNum:i+1,
+        totalSteps:n,
+        prompt:promptText,
+        contextTitle:ctxTitle,
+        contextCue:ctxCue,
+        correctCardIdx:i,
+        options:opts,
+        cards:L.cards,
+        why:L.why[Math.min(i,L.why.length-1)]
+      });
+    }
+  });
+  return shuffle(qs);
+}
+
+if(currentUser){
+  registerPlayerInRoom(currentUser);
+}
+
+/* Host (nganntt.ivf@gmail.com) enters Lobby immediately without waiting for others;
+   other players enter Waiting Room first (or can also proceed when host/room is ready). */
+var initialScreen="login";
+if(currentUser){
+  initialScreen = isHostUser(currentUser) ? "lobby" : "waiting";
+}
+
+var state={
+  screen: initialScreen,
+  selectedAvatar: AVATARS[0],
+  draftEmail: "",
+  draftName: "",
+  selectedHostDeck: "all",
+  modeId:"all",
+  isDemo:false,
+  questions:[],
+  qIdx:0,
+  players:[],
+  history:[],
+  answered:false,
+  selectedOpt:-1,
+  timeLeft:20,
+  timerId:null
+};
+
+function stopTimer(){
+  if(state.timerId){clearInterval(state.timerId); state.timerId=null;}
+}
+
+function initPlayers(){
+  var roster=getRoomRoster();
+  var meEntry=roster.find(function(p){return currentUser && p.email.toLowerCase()===currentUser.email.toLowerCase();});
+  if(!meEntry && currentUser){
+    meEntry=registerPlayerInRoom(currentUser);
+    roster=getRoomRoster();
+  }
+  var others=roster.filter(function(p){return !currentUser || p.email.toLowerCase()!==currentUser.email.toLowerCase();});
+  var ordered=meEntry ? [meEntry].concat(others) : others;
+
+  state.players=ordered.map(function(p,idx){
+    var isMe=(idx===0 && !!meEntry);
+    return {
+      id:p.id,
+      name:p.name,
+      anonName: anonLabel(p, idx),
+      email:p.email,
+      avatar:p.avatar,
+      isHost:!!p.isHost,
+      isMe:isMe,
+      skill:p.skill || 0.76,
+      speed:p.speed || 0.74,
+      score:0,
+      streak:0,
+      maxStreak:0,
+      correctCount:0,
+      answeredThisQ:false,
+      lastDelta:0,
+      answerAtElapsed:0
+    };
+  });
+}
+
+function scheduleBotAnswers(){
+  state.players.forEach(function(p){
+    p.answeredThisQ=false;
+    p.lastDelta=0;
+    if(!p.isMe){
+      var baseDelay=(1.15 - p.speed)*timeLimit*0.65 + (Math.random()*3.2 + 1.5);
+      p.answerAtElapsed=Math.min(timeLimit-1.2, Math.max(1.8, baseDelay));
+    }
+  });
+}
+
+function simulateBotTurn(p, elapsedSec){
+  if(p.isMe || p.answeredThisQ) return;
+  p.answeredThisQ=true;
+  var isRight=(Math.random() < p.skill);
+  if(isRight){
+    p.streak++;
+    if(p.streak>p.maxStreak) p.maxStreak=p.streak;
+    p.correctCount++;
+    var rem=Math.max(0, timeLimit - elapsedSec);
+    var speedBonus=Math.round(500*(rem/timeLimit));
+    var streakBonus=Math.min(p.streak-1,4)*100;
+    p.lastDelta=500+speedBonus+streakBonus;
+    p.score+=p.lastDelta;
+  }else{
+    p.streak=0;
+    p.lastDelta=0;
+  }
+}
+
+function startDemo(){
+  stopTimer();
+  state.screen="demo-intro";
+  state.modeId="demo";
+  state.isDemo=true;
+  render();
+}
+
+function beginDemoQuestions(){
+  stopTimer();
+  state.screen="play";
+  state.modeId="demo";
+  state.isDemo=true;
+  initPlayers();
+  state.questions=DEMO_QUESTIONS.map(function(q){
+    return Object.assign({}, q, {options:shuffle(q.options)});
+  });
+  state.qIdx=0;
+  state.history=[];
+  loadQuestion();
+}
+
+function startGame(topicIndices, modeId){
+  stopTimer();
+  state.screen="play";
+  state.modeId=modeId;
+  state.isDemo=false;
+  initPlayers();
+  state.questions=buildQuestions(topicIndices);
+  state.qIdx=0;
+  state.history=[];
+  loadQuestion();
+}
+
+function launchSelectedDeck(deckVal){
+  if(deckVal==="demo"){
+    startDemo();
+  }else if(deckVal==="all"){
+    var allIdx=LEVELS.map(function(_,i){return i;});
+    startGame(allIdx, "all");
+  }else if(deckVal.indexOf("t-")==0){
+    var idx=Number(deckVal.split("-")[1]);
+    startGame([idx], "t-"+idx);
+  }
+}
+
+function loadQuestion(){
+  stopTimer();
+  state.answered=false;
+  state.selectedOpt=-1;
+  state.timeLeft=timeLimit;
+  scheduleBotAnswers();
+  render();
+
+  var lastWhole=Math.ceil(state.timeLeft);
+  state.timerId=setInterval(function(){
+    state.timeLeft=Math.max(0, state.timeLeft-0.1);
+    var elapsed=timeLimit - state.timeLeft;
+
+    var botChanged=false;
+    state.players.forEach(function(p){
+      if(!p.isMe && !p.answeredThisQ && elapsed>=p.answerAtElapsed){
+        simulateBotTurn(p, elapsed);
+        botChanged=true;
+      }
+    });
+    if(botChanged) updateLiveStripUI();
+
+    updateTimerUI();
+    var curWhole=Math.ceil(state.timeLeft);
+    if(curWhole!==lastWhole && curWhole<=5 && curWhole>0){
+      playTick();
+    }
+    lastWhole=curWhole;
+
+    if(state.timeLeft<=0){
+      stopTimer();
+      handleAnswer(-1, true);
+    }
+  },100);
+}
+
+function updateTimerUI(){
+  var tc=document.getElementById("t-circle");
+  var tb=document.getElementById("t-bar");
+  if(!tc || !tb) return;
+  var sec=Math.ceil(state.timeLeft);
+  tc.textContent=sec;
+  var pct=(state.timeLeft/timeLimit)*100;
+  tb.style.width=pct+"%";
+  if(sec<=5){
+    tc.classList.add("urgent");
+    tb.classList.add("urgent");
+  }else{
+    tc.classList.remove("urgent");
+    tb.classList.remove("urgent");
+  }
+}
+
+function updateLiveStripUI(){
+  var strip=document.getElementById("live-players");
+  if(!strip) return;
+  strip.innerHTML=renderLivePlayersHTML();
+}
+
+function handleAnswer(optPos, isTimeout){
+  if(state.answered) return;
+  stopTimer();
+  state.answered=true;
+  state.selectedOpt=optPos;
+  playFlip();
+
+  var elapsed=timeLimit - state.timeLeft;
+  state.players.forEach(function(p){
+    if(!p.isMe && !p.answeredThisQ){
+      simulateBotTurn(p, Math.min(timeLimit-0.5, elapsed + Math.random()*1.5));
+    }
+  });
+
+  var q=state.questions[state.qIdx];
+  var chosenCardIdx=(optPos>=0)?q.options[optPos]:-1;
+  var isRight=(chosenCardIdx===q.correctCardIdx);
+  var me=state.players[0];
+  me.answeredThisQ=true;
+
+  if(isRight){
+    me.streak++;
+    if(me.streak>me.maxStreak) me.maxStreak=me.streak;
+    me.correctCount++;
+    var speedBonus=Math.round(500*(state.timeLeft/timeLimit));
+    var streakBonus=Math.min(me.streak-1,4)*100;
+    me.lastDelta=500+speedBonus+streakBonus;
+    me.score+=me.lastDelta;
+    setTimeout(playCorrect,150);
+  }else{
+    me.streak=0;
+    me.lastDelta=0;
+    setTimeout(playWrong,150);
+  }
+
+  state.history.push({
+    q:q,
+    isRight:isRight,
+    isTimeout:!!isTimeout,
+    chosenCardIdx:chosenCardIdx
+  });
+
+  render();
+}
+
+function nextQuestion(){
+  if(state.qIdx+1 < state.questions.length){
+    state.qIdx++;
+    loadQuestion();
+  }else{
+    finishGame();
+  }
+}
+
+function finishGame(){
+  stopTimer();
+  state.screen="summary";
+  var me=state.players[0];
+  if(!state.isDemo){
+    var prev=bestScores[state.modeId]||0;
+    if(me.score>prev){
+      bestScores[state.modeId]=me.score;
+      try{localStorage.setItem("k-seq-best-mp",JSON.stringify(bestScores))}catch(e){}
+    }
+  }
+  playFanfare();
+  render();
+}
+
+/* Render Header */
+function renderHeader(){
+  var hc=document.getElementById("hdr-controls");
+  var html="";
+  if(currentUser){
+    var count=getRoomRoster().length;
+    var roleTag=isHostUser(currentUser) ? " · Host" : " · Anonymous in Game";
+    html+='<div class="user-chip">'+currentUser.avatar+' '+esc(currentUser.name)+roleTag+' · 👥 '+count+'</div>';
+    if(state.screen!=="waiting"){
+      html+='<button class="hdr-btn" id="btn-hdr-wait" title="Waiting Room">🚪 Room ('+count+')</button>';
+    }
+    html+='<button class="hdr-btn" id="btn-logout" title="Leave & Switch Account">Leave</button>';
+  }
+  html+='<button class="hdr-btn" id="btn-sound" aria-label="Toggle Sound">'+(soundOn?"🔊 Sound":"🔇 Muted")+'</button>';
+  hc.innerHTML=html;
+
+  if(currentUser){
+    var waitBtn=document.getElementById("btn-hdr-wait");
+    if(waitBtn){
+      waitBtn.onclick=function(){
+        stopTimer();
+        state.screen="waiting";
+        render();
+      };
+    }
+    document.getElementById("btn-logout").onclick=function(){
+      stopTimer();
+      unregisterPlayerFromRoom(currentUser.email);
+      currentUser=null;
+      try{localStorage.removeItem("k-seq-user")}catch(e){}
+      state.screen="login";
+      render();
+    };
+  }
+  document.getElementById("btn-sound").onclick=function(){
+    soundOn=!soundOn;
+    renderHeader();
+  };
+}
+
+/* Render Views */
+function render(){
+  renderHeader();
+  var app=document.getElementById("app");
+  if(state.screen==="login") renderLogin(app);
+  else if(state.screen==="waiting") renderWaiting(app);
+  else if(state.screen==="lobby") renderLobby(app);
+  else if(state.screen==="demo-intro") renderDemoIntro(app);
+  else if(state.screen==="play") renderPlay(app);
+  else renderSummary(app);
+}
+
+function bindCopyUrlButton(container){
+  var copyBtn=container.querySelector("#btn-copy-url");
+  if(copyBtn){
+    copyBtn.onclick=function(){
+      var url=getShareInfo().href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          copyBtn.textContent="✅ Link Copied!";
+          setTimeout(function(){copyBtn.textContent="🔗 Copy Game Link";},2000);
+        });
+      }
+    };
+  }
+}
+
+function renderLogin(app){
+  var existingCount=getRoomRoster().length;
+  var html='<div class="login-card">'
+    +'<div class="login-logo">🩺</div>'
+    +'<h1>Join Midwifery Quiz Room</h1>'
+    +'<p>Enter your email & display name. All players appear <b>anonymously</b> during gameplay'
+    +(existingCount>0 ? ' · <b>'+existingCount+'</b> currently in room' : '')
+    +'.</p>'
+    +'<form id="login-form">'
+      +'<div class="form-group">'
+        +'<label for="inp-email">Email</label>'
+        +'<input id="inp-email" type="email" required placeholder="Your.Gmail@gmail.com" value="'+esc(state.draftEmail)+'">'
+      +'</div>'
+      +'<div class="form-group">'
+        +'<label for="inp-name">Display Name</label>'
+        +'<input id="inp-name" type="text" required placeholder="Choose a name" value="'+esc(state.draftName)+'">'
+      +'</div>'
+      +'<div class="form-group"><label>Choose Your Avatar</label>'
+        +'<div class="avatar-picker">'
+        +AVATARS.map(function(av){
+          return '<button type="button" class="av-btn" data-av="'+av+'" aria-pressed="'+(state.selectedAvatar===av)+'">'+av+'</button>';
+        }).join("")
+        +'</div>'
+      +'</div>'
+      +'<button type="submit" class="btn-big" style="width:100%">Enter Room →</button>'
+    +'</form>'
+    +renderQRBlockHTML()
+    +'</div>';
+
+  app.innerHTML=html;
+  bindCopyUrlButton(app);
+
+  var emailInp=document.getElementById("inp-email");
+  var nameInp=document.getElementById("inp-name");
+  emailInp.oninput=function(){state.draftEmail=emailInp.value;};
+  nameInp.oninput=function(){state.draftName=nameInp.value;};
+
+  app.querySelectorAll(".av-btn").forEach(function(b){
+    b.onclick=function(){
+      state.draftEmail=emailInp.value;
+      state.draftName=nameInp.value;
+      state.selectedAvatar=b.dataset.av;
+      renderLogin(app);
+    };
+  });
+
+  document.getElementById("login-form").onsubmit=function(e){
+    e.preventDefault();
+    var email=emailInp.value.trim();
+    var name=nameInp.value.trim();
+    if(!email || !name) return;
+    currentUser={email:email, name:name, avatar:state.selectedAvatar};
+    state.draftEmail="";
+    state.draftName="";
+    try{localStorage.setItem("k-seq-user",JSON.stringify(currentUser))}catch(err){}
+    registerPlayerInRoom(currentUser);
+    /* Main Host (nganntt.ivf@gmail.com) opens the game lobby immediately */
+    state.screen = isHostUser(currentUser) ? "lobby" : "waiting";
+    render();
+  };
+}
+
+function renderWaiting(app){
+  var roster=getRoomRoster();
+  var count=roster.length;
+  var userIsHost=isHostUser(currentUser);
+  var canEnter=userIsHost || (count>=2);
+
+  var html='<div class="waiting-card">'
+    +'<div class="wait-top">'
+      +'<div class="wait-badge"><span class="dot-pulse"></span> Game Waiting Room</div>'
+      +'<span style="font-size:0.82rem;font-weight:800;color:var(--muted)">Unlimited Players · Anonymous in Game</span>'
+    +'</div>'
+
+    +'<div class="wait-counter">'
+      +'<div>'
+        +'<div class="wc-num">'+count+' '+(count===1?'Player':'Players')+' Registered</div>'
+        +'<div class="wc-sub">'+(userIsHost
+          ? 'Main Host ('+HOST_EMAIL+') can open the game lobby anytime without waiting for others.'
+          : (canEnter
+            ? 'Room ready! You can open the game lobby or wait for the host to launch.'
+            : 'In waiting room — host ('+HOST_EMAIL+') can start anytime, or room unlocks once ≥ 2 players join.'))+'</div>'
+      +'</div>'
+      +'<span class="wc-status '+(canEnter?'ready':'need')+'">'
+        +(userIsHost ? '👑 Host Access' : (canEnter ? '✅ Ready (≥ 2)' : '⏳ '+count+' Registered'))
+      +'</span>'
+    +'</div>'
+
+    +'<div class="wait-grid">'
+      +'<div>'
+        +'<div style="font-size:0.82rem;font-weight:900;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Registered Players ('+count+' / ∞)</div>'
+        +'<div class="wait-list">'
+        +roster.map(function(p,idx){
+          var isMe=(currentUser && p.email.toLowerCase()===currentUser.email.toLowerCase());
+          var badgeClass = p.isHost ? "wp-tag host" : "wp-tag";
+          var badgeLabel = p.isHost ? "👑 Host" : "Anonymous in Game";
+          return '<div class="wait-player-row'+(isMe?' is-me':'')+'">'
+            +'<div class="wp-left">'
+              +'<span class="wp-av">'+p.avatar+'</span>'
+              +'<div class="wp-info">'
+                +'<div class="wp-name">#'+(idx+1)+' '+esc(p.name)+(isMe?' (You)':'')+'</div>'
+                +'<div class="wp-mail">Game tag: '+esc(anonLabel(p, idx))+'</div>'
+              +'</div>'
+            +'</div>'
+            +'<span class="'+badgeClass+'">'+badgeLabel+'</span>'
+            +'</div>';
+        }).join("")
+        +'</div>'
+      +'</div>'
+      +'<div class="wait-qr-side">'
+        +renderQRBlockHTML()
+      +'</div>'
+    +'</div>'
+
+    +'<div class="wait-actions">'
+      +'<button type="button" class="btn-big" id="btn-enter-lobby"'+(canEnter?'':' disabled')+'>'
+        +(canEnter ? '🚀 Open Game Lobby ('+count+' Players) →' : '🔒 Waiting for Host or ≥ 2 Players')
+      +'</button>'
+      +'<div class="wait-sub-actions">'
+        +'<button type="button" class="btn-secondary" id="btn-sim-join">+ Add Classmate</button>'
+        +'<button type="button" class="btn-secondary" id="btn-refresh-room">🔄 Refresh Count</button>'
+      +'</div>'
+    +'</div>'
+    +'</div>';
+
+  app.innerHTML=html;
+  bindCopyUrlButton(app);
+
+  document.getElementById("btn-enter-lobby").onclick=function(){
+    if(!isHostUser(currentUser) && getRoomRoster().length<2) return;
+    state.screen="lobby";
+    render();
+  };
+  document.getElementById("btn-sim-join").onclick=addUnlimitedClassmate;
+  document.getElementById("btn-refresh-room").onclick=function(){render();};
+}
+
+function renderLobby(app){
+  var roster=getRoomRoster();
+  var userIsHost=isHostUser(currentUser);
+  if(!userIsHost && roster.length<2){
+    state.screen="waiting";
+    render();
+    return;
+  }
+
+  var html='<div class="lobby-head">'
+    +'<h1>Midwifery Sequence Challenge</h1>'
+    +'<p>All player display names are anonymous during gameplay. Faster accurate answers earn bonus points.</p>'
+    +'<div class="lobby-bar">'
+      +'<button type="button" class="btn-demo" id="btn-demo">🎯 Demo Game (2 Qs)</button>'
+      +'<div class="timer-select">'
+        +'<span>⏱️ Time:</span>'
+        +[15,20,30].map(function(sec){
+          return '<button type="button" class="t-opt" data-sec="'+sec+'" aria-pressed="'+(timeLimit===sec)+'">'+sec+'s</button>';
+        }).join("")
+      +'</div>'
+    +'</div></div>';
+
+  /* Host Deck & Mode Selector (Demo, Antenatal, Postnatal, Labour topics, or All) */
+  html+='<div class="host-deck-box">'
+    +'<div class="host-deck-head">'
+      +'<span style="font-weight:900;font-size:0.9rem;color:var(--purple)">🎮 Game Mode & Flashcard Deck Selector</span>'
+      +'<span class="host-pill">'+(userIsHost ? '👑 Host: '+HOST_EMAIL+' (No Min-Player Lock)' : '🎭 Anonymous Player Mode')+'</span>'
+    +'</div>'
+    +'<div class="deck-selector-row">'
+      +'<select id="sel-host-deck" class="deck-select" aria-label="Choose Game Deck">'
+        +'<option value="demo"'+(state.selectedHostDeck==="demo"?' selected':'')+'>🎯 Warm-Up Demo Game (2 Qs)</option>'
+        +'<option value="t-5"'+(state.selectedHostDeck==="t-5"?' selected':'')+'>🤰 Antenatal Care — Trước sinh (5 cards)</option>'
+        +'<option value="t-6"'+(state.selectedHostDeck==="t-6"?' selected':'')+'>👶 Postnatal Care — Sau sinh (5 cards)</option>'
+        +LEVELS.slice(0,5).map(function(L,i){
+          return '<option value="t-'+i+'"'+(state.selectedHostDeck==="t-"+i?' selected':'')+'>🩺 '+esc(L.t)+' ('+L.cards.length+' cards)</option>';
+        }).join("")
+        +'<option value="all"'+(state.selectedHostDeck==="all"?' selected':'')+'>⚡ All Decks Combined ('+LEVELS.length+' topics)</option>'
+      +'</select>'
+      +'<button type="button" class="btn-next" style="margin-left:0" id="btn-launch-selected">▶ Start Selected Game</button>'
+    +'</div>'
+    +'</div>';
+
+  /* Unlimited Registered Players Roster (Displayed anonymously in game) */
+  html+='<div class="roster-box">'
+    +'<div class="roster-head">'
+      +'<span class="roster-title">👥 Room Players ('+roster.length+' Registered · Unlimited Max)</span>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
+        +'<button type="button" class="add-bot-btn" id="btn-lobby-add">+ Add Player</button>'
+        +'<button type="button" class="add-bot-btn" id="btn-lobby-qr">📱 Waiting Room & QR</button>'
+      +'</div>'
+    +'</div>'
+    +'<div class="roster-grid">'
+      +roster.map(function(p,idx){
+        var isMe=(currentUser && p.email.toLowerCase()===currentUser.email.toLowerCase());
+        var tagText=anonLabel(p, idx) + (isMe ? " (You)" : "");
+        return '<div class="player-tag'+(isMe?' is-me':'')+'">'
+          +p.avatar+' <span>'+esc(tagText)+'</span>'
+          +'</div>';
+      }).join("")
+    +'</div></div>';
+
+  html+='<div class="topic-grid">';
+  LEVELS.forEach(function(L,idx){
+    var best=bestScores["t-"+idx];
+    html+='<button type="button" class="topic-card" data-topic="'+idx+'">'
+      +'<div>'
+        +'<span class="topic-num">Deck '+(idx+1)+'</span>'
+        +'<div class="topic-title">'+esc(L.t)+'</div>'
+      +'</div>'
+      +'<div class="topic-meta">'
+        +'<span>'+L.cards.length+' cards</span>'
+        +(best?'<span class="best-score">🏆 '+best+' pts</span>':'<span>▶ Play</span>')
+      +'</div></button>';
+  });
+  html+='</div>';
+
+  var allBest=bestScores["all"];
+  html+='<div class="play-all-wrap">'
+    +'<button type="button" class="btn-big" id="btn-play-all">⚡ Play All Decks</button>'
+    +(allBest?'<div style="margin-top:8px;font-weight:800;color:var(--ok)">🏆 Personal Best (All Decks): '+allBest+' pts</div>':'')
+    +'</div>';
+
+  app.innerHTML=html;
+
+  var selDeck=document.getElementById("sel-host-deck");
+  selDeck.onchange=function(){state.selectedHostDeck=selDeck.value;};
+  document.getElementById("btn-launch-selected").onclick=function(){
+    launchSelectedDeck(selDeck.value);
+  };
+
+  document.getElementById("btn-demo").onclick=startDemo;
+  document.getElementById("btn-lobby-add").onclick=addUnlimitedClassmate;
+  document.getElementById("btn-lobby-qr").onclick=function(){state.screen="waiting"; render();};
+  app.querySelectorAll(".t-opt").forEach(function(b){
+    b.onclick=function(){timeLimit=Number(b.dataset.sec); render();};
+  });
+  app.querySelectorAll(".topic-card").forEach(function(b){
+    b.onclick=function(){var i=Number(b.dataset.topic); startGame([i],"t-"+i);};
+  });
+  document.getElementById("btn-play-all").onclick=function(){
+    startGame(LEVELS.map(function(_,i){return i;}),"all");
+  };
+}
+
+function renderLivePlayersHTML(){
+  var totalQ=state.questions.length;
+  var maxPossible=Math.max(1000, (state.qIdx+1)*1000);
+  var sorted=state.players.slice().sort(function(a,b){return b.score-a.score;});
+  return sorted.map(function(p,rank){
+    var pct=Math.min(100, Math.round((p.score/maxPossible)*100));
+    var statusIcon=p.answeredThisQ ? "✅" : "⏳";
+    var displayAnon=p.anonName + (p.isMe ? " (You)" : "");
+    return '<div class="lp-card'+(p.isMe?' is-me':'')+(p.answeredThisQ?' answered':'')+'">'
+      +'<div class="lp-top">'
+        +'<span class="lp-name">#'+(rank+1)+' '+p.avatar+' '+esc(displayAnon)+'</span>'
+        +'<span>'+statusIcon+'</span>'
+      +'</div>'
+      +'<div style="display:flex;justify-content:space-between;align-items:center">'
+        +'<span class="lp-pts">'+p.score+' pts</span>'
+        +'<span style="font-size:0.72rem;color:var(--muted);font-weight:700">'+p.correctCount+'/'+totalQ+'</span>'
+      +'</div>'
+      +'<div class="lp-bar"><div class="lp-bar-fill" style="width:'+pct+'%"></div></div>'
+      +'</div>';
+  }).join("");
+}
+
+
+function renderDemoIntro(app){
+  var html='<div class="demo-guide-card">'
+    +'<div class="dg-head">'
+      +'<span class="dg-badge">📖 Warm-Up Study Guide · Read Before Quiz</span>'
+      +'<h2>How Sequence Questions Work</h2>'
+      +'<p>Review these two everyday step-by-step processes first. In the 2 demo questions, you will identify either <b>Step 1</b> or the <b>next step</b> in order.</p>'
+    +'</div>'
+    +'<div class="dg-grid">'
+    +DEMO_PROCESSES.map(function(proc){
+      return '<div class="dg-proc-box">'
+        +'<div class="dg-proc-title"><span>'+proc.icon+'</span><span>'+esc(proc.title)+'</span></div>'
+        +proc.steps.map(function(st){
+          return '<div class="dg-step">'
+            +'<div class="dg-step-num">'+st.num+'</div>'
+            +'<div class="dg-step-body">'
+              +'<strong>'+esc(st.title)+'</strong>'
+              +'<span>'+esc(st.desc)+'</span>'
+            +'</div>'
+          +'</div>';
+        }).join("")
+      +'</div>';
+    }).join("")
+    +'</div>'
+    +'<div class="dg-actions">'
+      +'<button type="button" class="btn-quit" id="btn-dg-back">← Back to Lobby</button>'
+      +'<button type="button" class="btn-next" style="margin:0" id="btn-dg-start">I Got It! Start 2 Demo Questions →</button>'
+    +'</div>'
+    +'</div>';
+
+  app.innerHTML=html;
+  document.getElementById("btn-dg-back").onclick=function(){
+    state.screen="lobby";
+    render();
+  };
+  document.getElementById("btn-dg-start").onclick=function(){
+    beginDemoQuestions();
+  };
+}
+
+function renderPlay(app){
+  var q=state.questions[state.qIdx];
+  var me=state.players[0];
+  var sec=Math.ceil(state.timeLeft);
+  var pct=(state.timeLeft/timeLimit)*100;
+  var html="";
+
+  if(state.isDemo){
+    html+='<div class="demo-banner">'
+      +'<span>🎯 <b>Warm-Up Demo Mode</b> — All display names stay anonymous!</span>'
+      +'<button type="button" id="btn-skip-demo">Back to Decks →</button>'
+      +'</div>';
+  }
+
+  html+='<div class="live-strip">'
+    +'<div class="live-strip-head">'
+      +'<span>📊 Live Anonymous Leaderboard ('+state.players.length+' Players)</span>'
+      +'<span>Card '+(state.qIdx+1)+' of '+state.questions.length+'</span>'
+    +'</div>'
+    +'<div class="live-players" id="live-players">'+renderLivePlayersHTML()+'</div>'
+    +'</div>';
+
+  html+='<div class="hud">'
+    +'<div class="hud-item"><span class="hud-lbl">Progress</span><span class="hud-val">'+(state.qIdx+1)+' / '+state.questions.length+'</span></div>'
+    +'<div class="hud-item"><span class="hud-lbl">Streak</span><span class="streak-badge">🔥 '+me.streak+'</span></div>'
+    +'<div class="hud-item"><span class="hud-lbl">Score</span><span class="hud-val">'+me.score+'</span></div>'
+    +'</div>';
+
+  html+='<div class="timer-wrap">'
+    +'<div class="timer-circle'+(sec<=5?' urgent':'')+'" id="t-circle">'+sec+'</div>'
+    +'<div class="timer-bar-bg"><div class="timer-bar-fill'+(sec<=5?' urgent':'')+'" id="t-bar" style="width:'+pct+'%"></div></div>'
+    +'</div>';
+
+  html+='<div class="q-box">'
+    +'<div class="q-tag">'+esc(q.topicTitle)+' · Step '+q.stepNum+' of '+q.totalSteps+'</div>'
+    +'<div class="q-title">'+esc(q.prompt)+'</div>'
+    +'<div class="q-context">'+esc(q.contextTitle)+'<small>'+esc(q.contextCue)+'</small></div>'
+    +'</div>';
+
+  html+='<div class="cards-grid">';
+  q.options.forEach(function(cardIdx,pos){
+    var card=q.cards[cardIdx];
+    var isCorrectCard=(cardIdx===q.correctCardIdx);
+    var isChosen=(pos===state.selectedOpt);
+    var flippedClass=state.answered?" flipped":"";
+    var backClass="is-neutral";
+    var statusText='Step #'+(cardIdx+1);
+
+    if(state.answered){
+      if(isCorrectCard){
+        backClass="is-correct";
+        statusText='✓ Correct! (Step #'+(cardIdx+1)+')';
+      }else if(isChosen){
+        backClass="is-wrong";
+        statusText='✗ Your pick (Step #'+(cardIdx+1)+')';
+      }
+    }
+
+    html+='<button type="button" class="flip-card c-'+pos+flippedClass+'" data-pos="'+pos+'"'+(state.answered?' disabled':'')+'>'
+      +'<div class="flip-inner">'
+        +'<div class="flip-front">'
+          +'<div class="shape-icon">'+SHAPES[pos]+'</div>'
+          +'<div class="card-text"><strong>'+esc(card.title)+'</strong><span>'+esc(card.cue)+'</span></div>'
+        +'</div>'
+        +'<div class="flip-back '+backClass+'">'
+          +'<div class="back-status">'+statusText+'</div>'
+          +'<div class="back-detail">'+esc(card.full)+'</div>'
+        +'</div>'
+      +'</div></button>';
+  });
+  html+='</div>';
+
+  if(state.answered){
+    var lastH=state.history[state.history.length-1];
+    var badgeHtml=lastH.isRight
+      ?'<span class="fb-badge ok">🎉 Spot on!</span><span class="fb-pts">+'+me.lastDelta+' pts</span>'
+      :(lastH.isTimeout
+        ?'<span class="fb-badge bad">⏰ Time’s up!</span><span class="fb-pts">+0 pts</span>'
+        :'<span class="fb-badge bad">❌ Not quite!</span><span class="fb-pts">+0 pts</span>');
+
+    var nextLabel=state.qIdx+1<state.questions.length
+      ?'Next Card →'
+      :(state.isDemo?'Finish Demo →':'See Top 3 Podium 🏆');
+
+    var sortedStandings=state.players.slice().sort(function(a,b){return b.score-a.score;});
+    var standingsHtml='<div class="round-standings"><h4>🏅 Standings after Card #'+(state.qIdx+1)+' (Anonymous)</h4>'
+      +sortedStandings.map(function(p,idx){
+        var label=p.anonName + (p.isMe ? " (You)" : "");
+        return '<div class="rs-row'+(p.isMe?' is-me':'')+'">'
+          +'<span>#'+(idx+1)+' '+p.avatar+' '+esc(label)+'</span>'
+          +'<span>'+p.score+' pts'+(p.lastDelta>0?'<span class="rs-delta">+'+p.lastDelta+'</span>':'')+'</span>'
+          +'</div>';
+      }).join("")
+      +'</div>';
+
+    html+='<div class="feedback-panel">'
+      +'<div class="fb-header">'+badgeHtml+'</div>'
+      +'<div class="why-box"><b>💡 Note:</b> '+esc(q.why)+'</div>'
+      +standingsHtml
+      +'<div class="fb-actions">'
+        +'<button type="button" class="btn-quit" id="btn-quit">← Decks</button>'
+        +'<button type="button" class="btn-next" id="btn-next">'+nextLabel+'</button>'
+      +'</div></div>';
+  }
+
+  app.innerHTML=html;
+
+  if(state.isDemo){
+    var skipBtn=document.getElementById("btn-skip-demo");
+    if(skipBtn) skipBtn.onclick=function(){stopTimer(); state.screen="lobby"; render();};
+  }
+
+  if(!state.answered){
+    app.querySelectorAll(".flip-card").forEach(function(btn){
+      btn.onclick=function(){handleAnswer(Number(btn.dataset.pos),false);};
+    });
+  }else{
+    document.getElementById("btn-quit").onclick=function(){stopTimer(); state.screen="lobby"; render();};
+    var nxt=document.getElementById("btn-next");
+    nxt.onclick=nextQuestion;
+    nxt.focus();
+  }
+}
+
+function renderSummary(app){
+  var total=state.questions.length;
+  var ranked=state.players.slice().sort(function(a,b){return b.score-a.score;});
+  var p1=ranked[0], p2=ranked[1], p3=ranked[2];
+
+  function podiumCol(player, rank, medal){
+    if(!player) return "";
+    var acc=Math.round((player.correctCount/total)*100);
+    return '<div class="podium-col rank-'+rank+'">'
+      +'<div class="p-avatar">'+player.avatar+'</div>'
+      +'<div class="p-name">'+esc(player.anonName)+(player.isMe?' ★':'')+'</div>'
+      +'<div class="p-mail">Anonymous Display</div>'
+      +'<div class="p-block">'
+        +'<div class="p-medal">'+medal+'</div>'
+        +'<div class="p-pts">'+player.score+' pts</div>'
+        +'<div class="p-acc">'+player.correctCount+'/'+total+' ('+acc+'%)</div>'
+      +'</div></div>';
+  }
+
+  var html='<div class="podium-wrap">'
+    +'<h2 class="podium-title">'+(state.isDemo?'🎯 Warm-Up Demo Podium':'🏆 Top 3 Champions Podium')+'</h2>'
+    +'<p class="podium-sub">All player display names remain anonymous on the leaderboard.</p>';
+
+  html+='<div class="stage">'
+    +podiumCol(p2, 2, "🥈")
+    +podiumCol(p1, 1, "🥇")
+    +podiumCol(p3, 3, "🥉")
+    +'</div>';
+
+  html+='<div class="full-board"><h3>📋 Full Room Leaderboard ('+ranked.length+' Players · Anonymous)</h3>'
+    +ranked.map(function(p,idx){
+      var acc=Math.round((p.correctCount/total)*100);
+      var badge=idx===0?"🥇":(idx===1?"🥈":(idx===2?"🥉":"#"+(idx+1)));
+      return '<div class="fb-row'+(p.isMe?' is-me':'')+'">'
+        +'<span>'+badge+' '+p.avatar+' '+esc(p.anonName)+(p.isMe?' (You)':'')+'</span>'
+        +'<span>'+p.score+' pts <small style="font-weight:700">('+acc+'%)</small></span>'
+        +'</div>';
+    }).join("")
+    +'</div>';
+
+  html+='<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">'
+    +'<button type="button" class="btn-quit" id="btn-home">← Choose Another Deck</button>'
+    +(state.isDemo
+      ?'<button type="button" class="btn-next" style="margin:0" id="btn-start-real">⚡ Play All Decks</button>'
+      :'<button type="button" class="btn-next" style="margin:0" id="btn-replay">Play Deck Again</button>')
+    +'</div>';
+
+  html+='<div class="review-list"><h3>📖 Flashcard Review</h3>';
+  state.history.forEach(function(h,idx){
+    var correctCard=h.q.cards[h.q.correctCardIdx];
+    html+='<div class="rev-item'+(h.isRight?'':' wrong')+'">'
+      +'<div><b>'+(h.isRight?'✓':'✗')+' #'+(idx+1)+' ['+esc(h.q.topicTitle)+']:</b> '+esc(correctCard.full)+'</div>'
+      +'</div>';
+  });
+  html+='</div></div>';
+
+  app.innerHTML=html;
+  document.getElementById("btn-home").onclick=function(){state.screen="lobby"; render();};
+  if(state.isDemo){
+    document.getElementById("btn-start-real").onclick=function(){
+      startGame(LEVELS.map(function(_,i){return i;}),"all");
+    };
+  }else{
+    document.getElementById("btn-replay").onclick=function(){
+      var idxs=state.modeId==="all"?LEVELS.map(function(_,i){return i;}):[Number(state.modeId.split("-")[1])];
+      startGame(idxs,state.modeId);
+    };
+  }
+}
+
+render();
+})();
+</script>
+</body>
+</html>
